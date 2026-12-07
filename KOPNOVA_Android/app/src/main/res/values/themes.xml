@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Kopnova" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B1524</item>
+        <item name="android:statusBarColor">#0B1524</item>
+        <item name="android:navigationBarColor">#0B1524</item>
+    </style>
+</resources>
