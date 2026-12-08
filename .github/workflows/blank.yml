@@ -13,27 +13,35 @@ jobs:
       - name: Quellcode laden
         uses: actions/checkout@v4
 
-      - name: Java einrichten
+      - name: Java installieren
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
       - name: Android SDK einrichten
         uses: android-actions/setup-android@v3
 
-      - name: Gradle einrichten
-        uses: gradle/actions/setup-gradle@v4
+      - name: Gradle-Version ermitteln
+        id: gradle
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's/.*gradle-\(.*\)-bin.zip.*/\1/p; s/.*gradle-\(.*\)-all.zip.*/\1/p' KOPNOVA_Android/gradle/wrapper/gradle-wrapper.properties)
+          test -n "$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Gradle freigeben
-        run: chmod +x gradlew
+      - name: Gradle installieren
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ steps.gradle.outputs.version }}
 
       - name: APK erstellen
-        run: ./gradlew assembleDebug
+        working-directory: KOPNOVA_Android
+        run: gradle assembleDebug --stacktrace
 
-      - name: APK zum Download bereitstellen
+      - name: APK bereitstellen
         uses: actions/upload-artifact@v4
         with:
           name: KOPNOVA-Android-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: KOPNOVA_Android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
