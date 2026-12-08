@@ -19,12 +19,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK einrichten
-        uses: android-actions/setup-android@v3
-
       - name: Gradle-Version ermitteln
         id: gradle
-        shell: bash
         run: |
           VERSION=$(sed -n 's/.*gradle-\(.*\)-bin.zip.*/\1/p; s/.*gradle-\(.*\)-all.zip.*/\1/p' KOPNOVA_Android/gradle/wrapper/gradle-wrapper.properties)
           test -n "$VERSION"
